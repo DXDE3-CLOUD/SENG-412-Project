@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Company Payroll Calculator</h1>
+    <nav>
+        <a href="Home.html">Home</a>
+        <a href="Payroll.html">Payroll</a>
+        <a href="Gpa.html">GPA </a>
+        <a href="Personals.html">Personal Details</a>
+    </nav>
+    
+    <p>Use this tool to calculate payroll for up to 50 employees. Enter details and click "Calculate" for each.</p>
+    <button onclick="addEmployee()">Add Employee</button>
+    <div id="employees"></div>
+    
+    <script>
+        let employeeCount = 0;
+        function addEmployee() {
+            if (employeeCount >= 50) return alert("Max 50 employees.");
+            employeeCount++;
+            const div = document.createElement('div');
+            div.className = 'employee';
+            div.innerHTML = `
+                <h3>Employee ${employeeCount}</h3>
+                <label>Name: <input type="text" id="name${employeeCount}"></label><br>
+                <label>Hours Worked: <input type="number" id="hours${employeeCount}"></label><br>
+                <label>Hourly Rate: <input type="number" step="0.01" id="rate${employeeCount}"></label><br>
+                <label>Deductions: <input type="number" step="0.01" id="deduct${employeeCount}"></label><br>
+                <button onclick="calculate(${employeeCount})">Calculate</button>
+                <p id="result${employeeCount}"></p>
+            `;
+            document.getElementById('employees').appendChild(div);
+        }
+        function calculate(id) {
+            const hours = parseFloat(document.getElementById(`hours${id}`).value) || 0;
+            const rate = parseFloat(document.getElementById(`rate${id}`).value) || 0;
+            const deduct = parseFloat(document.getElementById(`deduct${id}`).value) || 0;
+            const gross = hours * rate;
+            const net = gross - deduct;
+            document.getElementById(`result${id}`).innerHTML = `Gross Pay: $${gross.toFixed(2)}<br>Net Pay: $${net.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
